@@ -15,8 +15,12 @@ std::string tmpBase(const char* tag)
 
 void cleanup(const std::string& base)
 {
+    // Non-throwing: on Windows the file may still be locked by a reader/writer
+    // held by the caller's scope. That's fine — the next test's upfront
+    // cleanup will remove it after this process releases the handle.
+    std::error_code ec;
     for (const char* ext : { ".m130raw", ".m130events", ".m130structured", ".m130session.json" }) {
-        std::filesystem::remove(base + ext);
+        std::filesystem::remove(base + ext, ec);
     }
 }
 } // namespace

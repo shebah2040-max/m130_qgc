@@ -1,7 +1,7 @@
 RequirementID,Category,Title,DesignRef,CodeRef,TestRef,VerificationMethod,Status
 REQ-M130-GCS-PROT-001,Protocol,MAVLink 2 signing,design/SystemArchitecture.md#protocol,src/protocol/,tests/core/ProtocolVersionTest.cc,Test,Pending
 REQ-M130-GCS-PROT-002,Protocol,Use m130.xml dialect,design/SystemArchitecture.md#protocol,src/protocol/generated/,tests/core/M130GeneratedCodecTest.cc,Test,Integrated
-REQ-M130-GCS-PROT-003,Protocol,Reject mismatched protocol_version,design/SystemArchitecture.md#protocol,src/protocol/ProtocolVersion.cc,tests/core/ProtocolVersionTest.cc,Test,Foundation
+REQ-M130-GCS-PROT-003,Protocol,Reject mismatched protocol_version,design/SystemArchitecture.md#protocol,src/protocol/ProtocolVersion.cc;src/CustomPlugin.cc,tests/core/ProtocolVersionTest.cc,Test,Integrated
 REQ-M130-GCS-PROT-004,Protocol,Log every message to FDR,design/FlightDataRecorder.md,src/logging/FlightDataRecorder.cc,tests/core/FdrReaderTest.cc,Test,Integrated
 REQ-M130-GCS-PROT-005,Protocol,Heartbeat loss >1s Caution,design/SystemArchitecture.md#safety,src/safety/Watchdog.cc,tests/core/WatchdogTest.cc,Test,Foundation
 REQ-M130-GCS-PROT-006,Protocol,Heartbeat loss >3s Warning,design/SystemArchitecture.md#safety,src/safety/Watchdog.cc,tests/core/WatchdogTest.cc,Test,Foundation
@@ -56,6 +56,6 @@ REQ-M130-GCS-ACC-003,Access,Self-escalation forbidden,design/SystemArchitecture.
 REQ-M130-GCS-ACC-004,Access,Account lockout,design/SystemArchitecture.md#access,src/access/UserManager.cc,tests/core/UserManagerTest.cc,Test,Pending
 REQ-M130-GCS-QA-001,QA,Coverage >= 80%,plans/SQAP.md,CI,ci,Analysis,Foundation
 REQ-M130-GCS-QA-002,QA,MC/DC on Safety Kernel,plans/SQAP.md,CI,ci,Analysis,Pending
-REQ-M130-GCS-QA-003,QA,Lint gates,plans/SQAP.md,CI,ci,Analysis,Foundation
+REQ-M130-GCS-QA-003,QA,Lint gates,plans/SQAP.md,.pre-commit-config.yaml;.github/workflows/custom-core-tests.yml,ci,Analysis,Integrated
 REQ-M130-GCS-QA-004,QA,Traceability auto-check,plans/SQAP.md,tools/validate-traceability.py,ci,Analysis,Foundation
 REQ-M130-GCS-QA-005,QA,Independent review,plans/SCMP.md,CODEOWNERS,ci,Inspection,Foundation

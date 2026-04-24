@@ -19,8 +19,10 @@ namespace {
 uint64_t fnv1a64(std::string_view data)
 {
     uint64_t h = 0xcbf29ce484222325ULL;
-    for (unsigned char c : data) {
-        h ^= c;
+    for (char c : data) {
+        // Explicit widen through unsigned char so FNV treats the byte as
+        // 0..255 regardless of whether `char` is signed on this platform.
+        h ^= static_cast<uint64_t>(static_cast<unsigned char>(c));
         h *= 0x100000001b3ULL;
     }
     return h;

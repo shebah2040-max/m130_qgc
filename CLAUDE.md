@@ -37,11 +37,11 @@
 | # | الأولوية | البند | الحالة | PR | مرجع التحليل |
 |---|----------|-------|--------|-----|---------------|
 | **R1 — جولة الحرج** |
-| R1.1 | 🔴 | إصلاح format-string UB في `tests/core/test_support.h` | ✅ | #TBD (PR #1) | §3.6 |
-| R1.2 | 🔴 | إضافة `ImprovementPlan.md` + knowledge note | ✅ | #TBD (PR #1) | (جديد) |
-| R1.3 | 🔴 | ربط `ConsoleSwitcher.qml` كواجهة أساسية (بعد LoginScreen) | ⏳ | — | §3.1 |
-| R1.4 | 🔴 | إصدار Alert.Emergency عند `VersionCompat::MajorMismatch` | ⏳ | — | §3.7 |
-| R1.5 | 🔴 | تفعيل `-Werror` في CI (بدون تأثير local) | ⏳ | — | §3.16 |
+| R1.1 | 🔴 | إصلاح format-string UB في `tests/core/test_support.h` | ✅ | PR #1 | §3.6 |
+| R1.2 | 🔴 | إضافة `ImprovementPlan.md` + knowledge note | ✅ | PR #1 | (جديد) |
+| R1.3 | 🔴 | ربط `ConsoleSwitcher.qml` كواجهة أساسية (بعد LoginScreen) | ⏳ | — (مؤجَّل إلى PR #2) | §3.1 |
+| R1.4 | 🔴 | إصدار Alert.Emergency عند `VersionCompat::MajorMismatch` | ✅ | PR #1 | §3.7 |
+| R1.5 | 🔴 | تفعيل `-Werror` في CI (بدون تأثير local) | ✅ | PR #1 | §3.16 |
 | **R2 — إكمال الـ"delivered"** |
 | R2.1 | 🟠 | حذف `RocketTelemetryFactGroup` + تهجير QML → `m130Gnc` | ⏳ | — | §3.4 |
 | R2.2 | 🟠 | إضافة velocities إلى `M130GncState` (bump dialect) لتصحيح IIP | ⏳ | — | §3.8 |
@@ -68,7 +68,7 @@
  
 | PR | العنوان | البنود | تاريخ الدمج | CI |
 |----|---------|--------|-------------|-----|
-| #1 | `[M130-PR1] Add Improvement Plan + fix test_support.h format UB` | R1.1, R1.2 | — | — |
+| #1 | `[M130-PR1] R1 critical fixes: format UB + MajorMismatch Emergency + Werror CI` | R1.1, R1.2, R1.4, R1.5 | — | — |
  
 *(يُحدَّث يدوياً بعد دمج كل PR. استخدم `git log --oneline -- qgc/custom/docs/plans/ImprovementPlan.md` لرؤية تاريخ تحديثات الوثيقة نفسها.)*
  
@@ -108,3 +108,11 @@
 coverage فعلي مُقاس:      ≥ 80% statement
 -Werror:                  مفعَّل
 ```
+
+### تحديثات بعد PR #1
+
+- REQ-M130-GCS-PROT-003 → Integrated (R1.4).
+- REQ-M130-GCS-QA-003 → Integrated (إضافة `.github/workflows/custom-core-tests.yml` مع `-Werror`).
+- تم تفعيل `-DM130_WERROR=ON` للـ `tests/core` في مصفوفة Linux/macOS/Windows.
+- إضافة اختبار `majorMismatchEmergencyRoutingRoundTrip` يوثّق تعاقد الـalert routing.
+- تم إصلاح `M130_REQUIRE_EQ` format UB بتمرير `%s` مع `#a`/`#b` بدلاً من الدمج الحرفي.

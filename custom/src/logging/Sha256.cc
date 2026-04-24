@@ -107,7 +107,7 @@ Sha256::Digest Sha256::finalize() noexcept
     update(lenbe, 8);
 
     Digest d{};
-    for (int i = 0; i < 8; ++i) {
+    for (std::size_t i = 0; i < 8; ++i) {
         d[i*4    ] = static_cast<std::uint8_t>((_h[i] >> 24) & 0xFF);
         d[i*4 + 1] = static_cast<std::uint8_t>((_h[i] >> 16) & 0xFF);
         d[i*4 + 2] = static_cast<std::uint8_t>((_h[i] >>  8) & 0xFF);

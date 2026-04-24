@@ -1,19 +1,9 @@
 #include "CustomPlugin.h"
-#include "QGCLoggingCategory.h"
-#include "QGCPalette.h"
-#include "QGCMAVLink.h"
-#include "AppSettings.h"
-#include "Vehicle.h"
-#include "RocketTelemetryFactGroup.h"
-#include "FirmwarePlugin/CustomFirmwarePlugin.h"
-#include "safety/SafetyKernel.h"
-#include "protocol/M130Dialect.h"
-#include "protocol/ProtocolVersion.h"
-#include "protocol/generated/M130DialectTable.generated.h"
-#include "protocol/generated/M130Messages.generated.h"
-#include "telemetry/M130GncStateFactGroup.h"
-#include "logging/FlightDataRecorder.h"
 
+#include <QtCore/QApplicationStatic>
+#include <QtCore/QByteArray>
+#include <QtQml/QQmlApplicationEngine>
+#include <QtQml/QQmlContext>
 #include <chrono>
 #include <cstdlib>
 #include <cstring>
@@ -21,10 +11,23 @@
 #include <filesystem>
 #include <sstream>
 
-#include <QtCore/QApplicationStatic>
-#include <QtCore/QByteArray>
-#include <QtQml/QQmlApplicationEngine>
-#include <QtQml/QQmlContext>
+#include "AppSettings.h"
+#include "FirmwarePlugin/CustomFirmwarePlugin.h"
+#include "QGCLoggingCategory.h"
+#include "QGCMAVLink.h"
+#include "QGCPalette.h"
+#include "RocketTelemetryFactGroup.h"
+#include "Vehicle.h"
+#include "logging/FlightDataRecorder.h"
+#include "protocol/M130Dialect.h"
+#include "protocol/ProtocolVersion.h"
+#include "protocol/generated/M130DialectTable.generated.h"
+#include "protocol/generated/M130Messages.generated.h"
+#include "safety/AlertLevel.h"
+#include "safety/AlertManager.h"
+#include "safety/SafetyAggregator.h"
+#include "safety/SafetyKernel.h"
+#include "telemetry/M130GncStateFactGroup.h"
 
 QGC_LOGGING_CATEGORY(CustomLog, "Custom.M130Plugin")
 
@@ -227,12 +230,17 @@ void CustomPlugin::_dispatchM130Message(Vehicle *vehicle, const mavlink_message_
         const auto compat = m130::protocol::checkCompat(peer);
         if (_safetyKernel) {
             _safetyKernel->feed(QStringLiteral("heartbeat"));
+            // REQ-M130-GCS-PROT-003: reject telemetry from an incompatible
+            // major version. Emergency-level alert because the operator is
+            // now seeing raw bytes against a schema that may have moved
+            // — any decoded value is potentially wrong. See
+            // docs/requirements/ICD-MAVLink.md §3.1.
             if (compat.compat == m130::protocol::VersionCompat::MajorMismatch) {
-                // Reject telemetry from an incompatible major — operator must
-                // be notified so they can update one side.
-                // A full Alert raise is emitted later by the version watcher;
-                // for now we short-circuit to keep the UI stable.
-                (void) compat;
+                _safetyKernel->aggregator().alerts().raise("protocol.version.major_mismatch",
+                                                           m130::safety::AlertLevel::Emergency,
+                                                           "MAVLink dialect major version mismatch", compat.message);
+            } else {
+                _safetyKernel->aggregator().alerts().clear("protocol.version.major_mismatch");
             }
         }
         break;

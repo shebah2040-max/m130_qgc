@@ -43,10 +43,21 @@ add_library(m130_core STATIC
 )
 target_include_directories(m130_core PUBLIC ${M130_CUSTOM_DIR}/src)
 
+# Warning-as-error gate — OFF by default so contributors' local builds keep
+# compiling through noisy upstream headers. CI turns it on with -DM130_WERROR=ON
+# (see .github/workflows/custom-core-tests.yml).
+option(M130_WERROR "Treat warnings as errors in M130 core tests" OFF)
+
 if(MSVC)
     target_compile_options(m130_core PRIVATE /W4 /permissive-)
+    if(M130_WERROR)
+        target_compile_options(m130_core PRIVATE /WX)
+    endif()
 else()
     target_compile_options(m130_core PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion)
+    if(M130_WERROR)
+        target_compile_options(m130_core PRIVATE -Werror)
+    endif()
 endif()
 
 enable_testing()

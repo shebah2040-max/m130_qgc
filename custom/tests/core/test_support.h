@@ -35,15 +35,18 @@ inline void fail(const char* file, int line, const char* what)
         }                                                                          \
     } while (0)
 
-#define M130_REQUIRE_EQ(a, b)                                                      \
-    do {                                                                           \
-        auto _av = (a); auto _bv = (b);                                            \
-        if (!(_av == _bv)) {                                                       \
-            std::fprintf(stderr, "FAIL %s:%d  REQUIRE_EQ(" #a ", " #b ")\n",       \
-                         __FILE__, __LINE__);                                      \
-            ++::m130::testing::g_failures;                                         \
-            return 1;                                                              \
-        }                                                                          \
+// Note: stringified argument names are passed as %s arguments instead of being
+// concatenated into the format string. Embedding #a / #b literally would be UB
+// if the expression text contained a `%` (e.g. REQUIRE_EQ(fmt("%s"), ...)).
+#define M130_REQUIRE_EQ(a, b)                                                                     \
+    do {                                                                                          \
+        auto _av = (a);                                                                           \
+        auto _bv = (b);                                                                           \
+        if (!(_av == _bv)) {                                                                      \
+            std::fprintf(stderr, "FAIL %s:%d  REQUIRE_EQ(%s, %s)\n", __FILE__, __LINE__, #a, #b); \
+            ++::m130::testing::g_failures;                                                        \
+            return 1;                                                                             \
+        }                                                                                         \
     } while (0)
 
 #define M130_RUN(fn)                                                               \
