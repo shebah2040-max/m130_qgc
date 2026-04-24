@@ -18,6 +18,7 @@
 #include "QGCPalette.h"
 #include "RocketTelemetryFactGroup.h"
 #include "Vehicle.h"
+#include "access/M130AccessContext.h"
 #include "logging/FlightDataRecorder.h"
 #include "protocol/M130Dialect.h"
 #include "protocol/ProtocolVersion.h"
@@ -62,10 +63,12 @@ CustomPlugin::CustomPlugin(QObject *parent)
     : QGCCorePlugin(parent)
     , _options(new CustomOptions(this, this))
     , _safetyKernel(new m130::gui::SafetyKernel(this))
+    , _accessCtx(new m130::access::M130AccessContext(this))
 {
     qCDebug(CustomLog) << "M130 GCS Plugin initializing";
     _showAdvancedUI = false;
     _safetyKernel->installDefaults();
+    _accessCtx->seedFoundationUsers();
     _initFlightDataRecorder();
     (void) connect(this, &QGCCorePlugin::showAdvancedUIChanged, this, &CustomPlugin::_advancedChanged);
 }
@@ -435,6 +438,14 @@ QQmlApplicationEngine *CustomPlugin::createQmlApplicationEngine(QObject *parent)
     if (_safetyKernel) {
         _qmlEngine->rootContext()->setContextProperty(
             QStringLiteral("m130SafetyKernel"), _safetyKernel);
+    }
+
+    // Publish the access controller so LoginScreen and ConsoleSwitcher
+    // (REQ-M130-GCS-UI-001, REQ-M130-GCS-ACC-001..004) can bind to
+    // `m130Access.loggedIn` and invoke `login()` / `logout()`.
+    if (_accessCtx) {
+        _qmlEngine->rootContext()->setContextProperty(
+            QStringLiteral("m130Access"), _accessCtx);
     }
 
     return _qmlEngine;

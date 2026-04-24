@@ -35,6 +35,7 @@ add_library(m130_core STATIC
     ${M130_CUSTOM_DIR}/src/logging/Sha256.cc
     ${M130_CUSTOM_DIR}/src/access/UserManager.cc
     ${M130_CUSTOM_DIR}/src/access/SessionManager.cc
+    ${M130_CUSTOM_DIR}/src/access/AccessController.cc
     ${M130_CUSTOM_DIR}/src/protocol/ProtocolVersion.cc
     ${M130_CUSTOM_DIR}/src/protocol/MessageRouter.cc
     ${M130_CUSTOM_DIR}/src/protocol/M130Dialect.cc
@@ -91,3 +92,4 @@ m130_add_test(HmacSha256Test)
 m130_add_test(FdrReaderTest)
 m130_add_test(ReplayEngineTest)
 m130_add_test(FdrExporterTest)
+m130_add_test(AccessControllerTest)

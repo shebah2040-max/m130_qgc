@@ -12,6 +12,18 @@
     <!-- تجاوز ملفات QML الأساسية -->
     <qresource prefix="/Custom/qml">
         <file alias="QGroundControl/FlyView/FlyViewCustomLayer.qml">src/FlyViewCustomLayer.qml</file>
+
+        <!-- M130 UI shell: login gate + six-console switcher -->
+        <file alias="ui/LoginScreen.qml">src/ui/LoginScreen.qml</file>
+        <file alias="ui/ConsoleSwitcher.qml">src/ui/ConsoleSwitcher.qml</file>
+
+        <!-- Individual consoles loaded by ConsoleSwitcher -->
+        <file alias="views/operations/OperationsConsole.qml">src/views/operations/OperationsConsole.qml</file>
+        <file alias="views/prelaunch/PreLaunchConsole.qml">src/views/prelaunch/PreLaunchConsole.qml</file>
+        <file alias="views/rangesafety/RangeSafetyConsole.qml">src/views/rangesafety/RangeSafetyConsole.qml</file>
+        <file alias="views/tuning/TuningConsole.qml">src/views/tuning/TuningConsole.qml</file>
+        <file alias="views/analysis/AnalysisConsole.qml">src/views/analysis/AnalysisConsole.qml</file>
+        <file alias="views/admin/AdminConsole.qml">src/views/admin/AdminConsole.qml</file>
     </qresource>
 
     <!-- موارد الهوية البصرية -->
