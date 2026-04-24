@@ -16,8 +16,8 @@ import pathlib
 import sys
 
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
-CUSTOM = REPO_ROOT / "qgc" / "custom"
+# `tools/` lives directly under `custom/`, so the custom root is one level up.
+CUSTOM = pathlib.Path(__file__).resolve().parents[1]
 CSV_PATH = CUSTOM / "docs" / "requirements" / "traceability.csv"
 
 EXPECTED_COLUMNS = [
@@ -38,21 +38,29 @@ def fail(msg: str) -> int:
 
 
 def resolves(ref: str) -> bool:
-    """Accept empty, TBD, or a path relative to either ``custom/`` or ``custom/docs/``.
+    """Accept empty, TBD, or one-or-more paths relative to ``custom/`` or ``custom/docs/``.
 
     Design references are typically ``design/SystemArchitecture.md#anchor``
     (relative to ``docs/``). Code / test references are ``src/...`` or
-    ``tests/...`` (relative to ``custom/``). Both layouts are valid.
+    ``tests/...`` (relative to ``custom/``). Multiple paths can be joined
+    with ``;`` — every listed path must resolve individually. Repo-root
+    relative references (e.g. ``.github/workflows/foo.yml``) are also
+    accepted so CI workflow files can be cited as code refs.
     """
+    if not ref or ref in {"TBD", "-", "N/A", "CI", "ci", "CODEOWNERS"}:
+        return True
+    # Allow `;`-separated lists: every item must resolve.
+    return all(_resolves_single(p.strip()) for p in ref.split(";"))
+
+
+def _resolves_single(ref: str) -> bool:
     if not ref or ref in {"TBD", "-", "N/A", "CI", "ci", "CODEOWNERS"}:
         return True
     path_part = ref.split("#", 1)[0].strip()
     if not path_part:
         return True
-    for base in (CUSTOM, CUSTOM / "docs"):
-        if (base / path_part).exists():
-            return True
-    return False
+    repo_root = CUSTOM.parent
+    return any((base / path_part).exists() for base in (CUSTOM, CUSTOM / "docs", repo_root))
 
 
 def main() -> int:

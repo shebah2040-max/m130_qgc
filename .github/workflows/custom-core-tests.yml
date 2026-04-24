@@ -1,0 +1,81 @@
+# =====================================================================
+# M130 GCS — Custom Core Test Suite (Foundation-to-Pillar N)
+# =====================================================================
+# Builds and runs the pure-C++ Safety Kernel / Protocol / Logging /
+# Access / Telemetry-codec unit suite under tests/core with Werror ON.
+# This job does NOT depend on Qt or the full QGC build graph so it is
+# cheap enough to gate every PR (REQ-M130-GCS-QA-004, R1.5).
+# Contract: the suite must compile cleanly with -Wall -Wextra
+# -Wpedantic -Wshadow -Wconversion -Werror on all supported platforms.
+# =====================================================================
+name: Custom Core Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'custom/**'
+      - '.github/workflows/custom-core-tests.yml'
+  pull_request:
+    paths:
+      - 'custom/**'
+      - '.github/workflows/custom-core-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validators:
+    name: dialect + traceability
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: validate-dialect
+        run: python3 custom/tools/validate-dialect.py
+      - name: generate-dialect (check)
+        run: python3 custom/tools/generate-dialect.py --check
+      - name: validate-traceability
+        run: python3 custom/tools/validate-traceability.py
+
+  core-tests:
+    name: core-tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-14, windows-2022]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Install Ninja (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      - name: Install Ninja (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ninja -y --no-progress
+
+      - name: Configure (Werror)
+        working-directory: custom/tests/core
+        run: >-
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Release
+          -DM130_WERROR=ON
+
+      - name: Build
+        working-directory: custom/tests/core
+        run: cmake --build build --parallel
+
+      - name: Test
+        working-directory: custom/tests/core/build
+        run: ctest --output-on-failure --parallel 2

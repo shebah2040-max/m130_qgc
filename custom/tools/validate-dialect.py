@@ -16,8 +16,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
-XML_PATH = REPO_ROOT / "qgc" / "custom" / "mavlink" / "m130.xml"
+# `tools/` lives directly under `custom/`, so the custom root is one level up.
+CUSTOM = pathlib.Path(__file__).resolve().parents[1]
+XML_PATH = CUSTOM / "mavlink" / "m130.xml"
 
 
 def fail(msg: str) -> int:

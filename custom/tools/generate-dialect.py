@@ -30,8 +30,8 @@ import xml.etree.ElementTree as ET
 from typing import Iterable, NamedTuple
 
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
-CUSTOM = REPO_ROOT / "qgc" / "custom"
+# `tools/` lives directly under `custom/`, so the custom root is one level up.
+CUSTOM = pathlib.Path(__file__).resolve().parents[1]
 XML_PATH = CUSTOM / "mavlink" / "m130.xml"
 OUT_DIR = CUSTOM / "src" / "protocol" / "generated"
 
