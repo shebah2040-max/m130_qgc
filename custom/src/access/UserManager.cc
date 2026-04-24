@@ -9,7 +9,10 @@ std::string UserManager::defaultHash(std::string_view pw, std::string_view salt)
 {
     uint64_t h = 0xcbf29ce484222325ULL;
     auto fold = [&](std::string_view s) {
-        for (unsigned char c : s) { h ^= c; h *= 0x100000001b3ULL; }
+        for (char c : s) {
+            h ^= static_cast<uint64_t>(static_cast<unsigned char>(c));
+            h *= 0x100000001b3ULL;
+        }
     };
     fold(salt);
     fold(pw);
