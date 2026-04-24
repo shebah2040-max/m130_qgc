@@ -1,5 +1,9 @@
 @AGENTS.md
 
+> **قبل أي عمل**: اقرأ أولاً [`PROJECT_STATE.md`](PROJECT_STATE.md) — الذاكرة
+> الحيّة للمشروع (حالة كل بند، آخر PR، الخطوة التالية). هذه الوثيقة
+> (`CLAUDE.md`) تحتوي **تفاصيل** الخطة فقط.
+
 # M130 GCS — Improvement Plan & Progress Tracker
 
 > **Document ID**: PLN-M130-GCS-IMPROVEMENT-001
