@@ -33,7 +33,7 @@ REQ-M130-GCS-LOG-004,Logging,Append-only audit,design/SystemArchitecture.md#logg
 REQ-M130-GCS-LOG-005,Logging,Post-flight PDF,design/FlightDataRecorder.md,tools/post-flight-report.py,tests/integration/,Demonstration,Integrated
 REQ-M130-GCS-LOG-006,Logging,UI screenshots,design/SystemArchitecture.md#logging,src/logging/,tests/integration/,Demonstration,Pending
 REQ-M130-GCS-LOG-007,Logging,Replay 0.1x-100x,design/FlightDataRecorder.md,src/logging/ReplayEngine.cc,tests/core/ReplayEngineTest.cc,Test,Integrated
-REQ-M130-GCS-UI-001,UI,Multiple consoles,design/SystemArchitecture.md#ui,src/views/,tests/qml/,Demonstration,Pending
+REQ-M130-GCS-UI-001,UI,Multiple consoles,design/SystemArchitecture.md#ui,src/ui/ConsoleSwitcher.qml;src/FlyViewCustomLayer.qml;src/views/,tests/core/AccessControllerTest.cc,Demonstration,Integrated
 REQ-M130-GCS-UI-002,UI,DO-178C/MIL color scheme,design/SystemArchitecture.md#ui,src/ui/theme/,tests/qml/,Inspection,Existing
 REQ-M130-GCS-UI-003,UI,Colorblind modes,design/SystemArchitecture.md#ui,src/ui/theme/,tests/qml/,Demonstration,Foundation
 REQ-M130-GCS-UI-004,UI,ScreenTools sizing,design/SystemArchitecture.md#ui,src/views/,tests/qml/,Inspection,Existing
@@ -53,7 +53,7 @@ REQ-M130-GCS-SEC-009,Security,Keychain/HSM storage,design/SystemArchitecture.md#
 REQ-M130-GCS-ACC-001,Access,RBAC enforcement,design/SystemArchitecture.md#access,src/safety/CommandAuthorization.cc,tests/core/CommandAuthorizationTest.cc,Test,Foundation
 REQ-M130-GCS-ACC-002,Access,Permission change audit,design/SystemArchitecture.md#access,src/logging/AuditLogger.cc,tests/core/AuditLoggerTest.cc,Test,Foundation
 REQ-M130-GCS-ACC-003,Access,Self-escalation forbidden,design/SystemArchitecture.md#access,src/access/UserManager.cc,tests/core/UserManagerTest.cc,Test,Pending
-REQ-M130-GCS-ACC-004,Access,Account lockout,design/SystemArchitecture.md#access,src/access/UserManager.cc,tests/core/UserManagerTest.cc,Test,Pending
+REQ-M130-GCS-ACC-004,Access,Account lockout,design/SystemArchitecture.md#access,src/access/UserManager.cc;src/access/AccessController.cc,tests/core/UserManagerTest.cc;tests/core/AccessControllerTest.cc,Test,Integrated
 REQ-M130-GCS-QA-001,QA,Coverage >= 80%,plans/SQAP.md,CI,ci,Analysis,Foundation
 REQ-M130-GCS-QA-002,QA,MC/DC on Safety Kernel,plans/SQAP.md,CI,ci,Analysis,Pending
 REQ-M130-GCS-QA-003,QA,Lint gates,plans/SQAP.md,.pre-commit-config.yaml;.github/workflows/custom-core-tests.yml,ci,Analysis,Integrated

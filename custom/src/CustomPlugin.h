@@ -11,6 +11,9 @@
 class CustomPlugin;
 class QQmlApplicationEngine;
 
+namespace m130::access {
+class M130AccessContext;
+}
 namespace m130::gui {
 class SafetyKernel;
 }
@@ -76,6 +79,9 @@ public:
     /// Flight Data Recorder accessor. May be null if recording is not enabled.
     m130::logging::FlightDataRecorder *flightDataRecorder() const noexcept { return _fdr.get(); }
 
+    /// Access controller (QML context property `m130Access`).
+    m130::access::M130AccessContext *accessContext() const noexcept { return _accessCtx; }
+
     // Overrides
     void cleanup() final;
     QGCOptions *options() final { return _options; }
@@ -99,6 +105,7 @@ private:
     QQmlApplicationEngine *_qmlEngine = nullptr;
     class CustomOverrideInterceptor *_selector = nullptr;
     m130::gui::SafetyKernel *_safetyKernel = nullptr;
+    m130::access::M130AccessContext *_accessCtx = nullptr;
     std::unique_ptr<m130::logging::FlightDataRecorder> _fdr;
 };
 

@@ -50,8 +50,16 @@ set(CUSTOM_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/src/safety/AlertListModel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/safety/SafetyKernel.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/src/safety/SafetyKernel.h
-    # Access layer (used by CommandAuthorization)
+    # Access layer (used by CommandAuthorization + M130AccessContext)
     ${CMAKE_CURRENT_SOURCE_DIR}/src/access/Role.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/UserManager.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/UserManager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/SessionManager.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/SessionManager.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/AccessController.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/AccessController.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/M130AccessContext.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/access/M130AccessContext.h
     # Protocol layer (pure-C++) + generated dialect
     ${CMAKE_CURRENT_SOURCE_DIR}/src/protocol/ProtocolVersion.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/src/protocol/ProtocolVersion.h
